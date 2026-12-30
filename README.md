@@ -5,7 +5,7 @@ What Nina has of the car's climate, in public: the climate's messages and Nina's
     proto/system/hvac/hvac.proto, hvac.options   the climate's messages (node `hvac`, plugin 3, `system.hvac`)
     nina/                                         Nina's part: her prompt, her tools and readings, and her rules for the climate
 
-The car's climate is a plugin of its own (`ivx-plugin-hvac`, in the marketplace `ivx-dev/ivx-plugins`). It is built
+The car's climate is a plugin of its own (`ivx-plugin-hvac`, which a car takes from its fleet's depot). It is built
 with this repository's `nina/` in its package, and its messages begin as they do here, word for word: each message and
 enum of `hvac.proto` stands at its start as it stands here, so Nina's tools read the same fields by the same numbers. It
 may have more after them.
