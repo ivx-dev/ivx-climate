@@ -1,0 +1,20 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    uses: ivx-dev/ivx-hmi/.github/workflows/plugin.yml@cac147813332f2e9fc5d603cb24692463f94d303  # PIN_IVX_HMI: the check itself, and what the plugin is built with
+    with:
+      plugins: hvac
+      prepare: |
+        git clone -q https://github.com/ivx-dev/ivx-hvac-plugin.git ../ivx-hvac-plugin
+        git -C ../ivx-hvac-plugin checkout -q 1ceb7c8b2d1b8b02a7b597808036e26c1d90bc2e  # its main of 2 January 2027
+        ../ivx-hvac-plugin/scripts/in-hmi "$IVX_HMI" .
+      tests: ""
+      checks: ../ivx-hvac-plugin/tests/nina .
+      generated: false

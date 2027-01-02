@@ -18,4 +18,7 @@ climate is removed, by the owner's decision, so that nothing is confused with th
 A change to `nina/rules` is built as ivx-hmi's `plugins/build-rules` builds a plugin's rules, and `nina/rules/build` is
 committed with it.
 
+On every push and pull request GitHub runs ivx-hmi's check of Nina's part with the climate's plugin built around it, whether
+`nina/rules/build` is as made, and whether the plugin's messages still begin as these do ([the check](.github/workflows/check.yml)).
+
 Apache-2.0 (`LICENSE`).
